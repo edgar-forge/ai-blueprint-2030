@@ -35,7 +35,7 @@ PARA + 제텔카스텐. 전부 한국어 마크다운. 일간 → 주간 → Sli
 | `4. Archives/` | 끝났거나 멈춘 것 |
 | `Reference/` | 내가 직접 쓴 메모 원본. 인용은 여기서 글자 그대로 |
 | `Attachments/` | 이미지 · PDF |
-| `Templates/` | 일간 노트 · 주간 검토 · 영구 노트 |
+| `Templates/` | 일간 노트 · 주간 검토 · 영구 노트 · 슬립박스 후보 뽑기 |
 
 **볼트 밖에서 도는 것** — 검색 서버 `~/obsidian-mcp-server/`(붙였을 때). 붙인 뒤에는 VS Code로 볼트를 열 때 색인이 한 번 돈다(`.vscode/tasks.json`). 상주 작업(launchd · cron)은 없고, 만들지 않는다.
 
@@ -61,6 +61,7 @@ PARA + 제텔카스텐. 전부 한국어 마크다운. 일간 → 주간 → Sli
 | 폴더마다 무엇을 넣나 | 각 폴더의 `_여기는.md` — PARA 네 칸과 슬립박스 |
 | 일간 노트 쓰기 | `Templates/일간 노트.md` — 오늘 본 것 · 든 생각 · 한 일 · 왜 남겼는지 |
 | 주간 검토 | `Templates/주간 검토.md` — 다섯 칸(원대한 목표 · 실패 · 원칙 배우기 · 변화 · 더 원대한 목표) + 남길 문장 |
+| 일요일 슬립박스 후보 뽑기 (저장은 내 컨펌 뒤, 내가) | `Templates/슬립박스 후보 뽑기.md` — 절차는 저장소 `guides/04-slipbox-cycle.md` (https://github.com/edgar-forge/ai-blueprint-2030/blob/main/guides/04-slipbox-cycle.md) |
 | 영구 노트 만들기 (내 컨펌 뒤) | `Templates/영구 노트.md` — 한 노트 한 생각 · 내 말로 · 출처 · 이어지는 노트 |
 | 내 단어 정의 | `0. Slip-Box/개념/_개념 지도.md` + 양식 둘(단어 · 행동) |
 | 볼트 내용 검색 | `obsidian-search` MCP의 `search_notes` (검색 엔진을 붙였을 때). 방금 쓴 파일은 색인에 없을 수 있다 |
