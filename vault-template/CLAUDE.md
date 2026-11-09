@@ -62,7 +62,7 @@ PARA + 제텔카스텐. 전부 한국어 마크다운. 일간 → 주간 → Sli
 | 일간 노트 쓰기 | `Templates/일간 노트.md` — 오늘 본 것 · 든 생각 · 한 일 · 왜 남겼는지 |
 | 주간 검토 | `Templates/주간 검토.md` — 다섯 칸(원대한 목표 · 실패 · 원칙 배우기 · 변화 · 더 원대한 목표) + 남길 문장 |
 | 일요일 슬립박스 후보 뽑기 (저장은 내가 `저장`이라고 한 것만) | `Templates/슬립박스 후보 뽑기.md` — 절차는 저장소 `guides/04-slipbox-cycle.md` (https://github.com/edgar-forge/ai-blueprint-2030/blob/main/guides/04-slipbox-cycle.md) |
-| 영구 노트 만들기 (내 컨펌 뒤) | `Templates/영구 노트.md` — 한 노트 한 생각 · 내 말로 · 출처 · 이어지는 노트 |
+| 영구 노트 만들기 (내 컨펌 뒤) | `Templates/영구 노트.md` — 한 노트 한 생각 · 내 말로 · 출처 · 이어지는 노트. 넣는 조건 다섯 · 판정 · 꼴 · 보강 규칙은 `0. Slip-Box/_규칙.md` |
 | 내 단어 정의 | `0. Slip-Box/개념/_개념 지도.md` + 양식 둘(단어 · 행동) |
 | 볼트 내용 검색 | `obsidian-search` MCP의 `search_notes` (검색 엔진을 붙였을 때). 방금 쓴 파일은 색인에 없을 수 있다 |
 
