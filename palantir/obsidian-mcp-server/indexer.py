@@ -55,7 +55,7 @@ MAX_SEQ_LENGTH = 512  # KURE-v1 기본. 발열은 CPU 1 thread로 제어
 # 개념_묶음 = 정답세트 검토표·개념 39개 원본 표가 사는 작업용 폴더 (2026-08-20 제외).
 # 안에 사용자 문장과 개념 이름이 그대로 적혀 있어서 검색하면 진짜 노트를 밀어내고 상위를 먹는다.
 # 실측: 정답세트 20줄 중 17줄에서 상위 3위 안에 진입. 빼니까 1위 10 → 13.
-SKIP_DIRS = {".obsidian", ".trash", ".smart-env", "Attachments", ".git", "개념_묶음"}
+SKIP_DIRS = {".obsidian", ".trash", ".smart-env", "Attachments", ".git", "개념_묶음", "LLM-WIKI"}
 
 # ─── PARA 폴더 가중치 ───
 SLIP_BOX_WEIGHT = 3.0
@@ -291,8 +291,9 @@ def print_stats(chunks: list[dict], label: str = "완료"):
 
 def safe_delete(table, path: str):
     """LanceDB 테이블에서 소스 경로 기반으로 레코드를 삭제한다 (모든 청크)."""
-    safe_path = path.replace(chr(34), "")
-    table.delete(f'path = "{safe_path}"')
+    # SQL 글자열은 작은따옴표로 쓴다. 큰따옴표로 쓰면 새 판 lancedb가 열 이름으로 읽어 멈춘다.
+    safe_path = path.replace("'", "''")
+    table.delete(f"path = '{safe_path}'")
 
 
 def full_reindex(vault_path: str, current_files: dict[str, float]):

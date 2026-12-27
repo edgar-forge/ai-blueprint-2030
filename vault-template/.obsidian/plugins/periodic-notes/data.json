@@ -10,7 +10,7 @@
   },
   "weekly": {
     "format": "",
-    "template": "",
+    "template": "Templates/주간 검토",
     "folder": "2. Area of Responsibility/My Think/2. 주간/To_Process_Weekly",
     "enabled": true
   },
