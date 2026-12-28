@@ -54,12 +54,10 @@ def search_notes(query: str, top_k: int = 5) -> str:
     """
     옵시디언 볼트에서 질문과 관련된 노트를 검색합니다.
 
-    점수 계산: 벡터유사도 + 제목보너스 + 브릿지키워드보너스 + 폴더보너스 (가산·감산 혼합)
-    - 폴더 가중치는 점수에 반영하지 않는다 (Slip-Box, Project 보너스 0.0)
-    - 4. Archives 경로는 0.5 감점
+    점수 계산: 벡터유사도 + 제목보너스 - Archives 감점
     - 파일명이 질문과 글자로 겹치는 만큼 최대 +0.15
-    - 0. Slip-Box/개념/ 노트는 +0.05
-    - 브릿지 키워드 보너스는 0 (꺼 둠)
+    - 4. Archives 경로는 0.5 감점
+    - 그 밖의 폴더와 브릿지 키워드로는 더하지 않는다 (보너스 0)
 
     Args:
         query: 검색할 질문 (예: "내 업의 본질", "습관을 만드는 방법")
@@ -118,15 +116,17 @@ def get_note(path: str) -> str:
     search_notes로 찾은 노트의 경로(path)를 넣으면 전문을 반환합니다.
 
     Args:
-        path: 노트 경로 (예: "0. Slip-Box/철학/P1_본질/P1A — 본질에 대한 생각.md")
+        path: 노트 경로 (예: "0. Slip-Box/잠재성/GR2K-1 — AI는 나보다 잘하는 동료다.md")
     """
     path = path.strip()
     if not path:
         return "파일 경로를 입력해주세요."
 
     full_path = os.path.realpath(os.path.join(VAULT_PATH, path))
+    vault_root = os.path.realpath(VAULT_PATH)
 
-    if not full_path.startswith(os.path.realpath(VAULT_PATH)):
+    # 이름이 볼트 이름으로 시작하는 옆 폴더가 통과하지 않게 폴더 구분자까지 맞댄다
+    if full_path != vault_root and not full_path.startswith(vault_root + os.sep):
         return "볼트 외부 파일에는 접근할 수 없습니다."
 
     if not os.path.exists(full_path):

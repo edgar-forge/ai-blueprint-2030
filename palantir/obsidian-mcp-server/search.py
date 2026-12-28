@@ -4,12 +4,11 @@
 - source_path 기준 dedup (파일당 최고 점수 청크 1개)
 - 파일명 글자겹침 저울 (2026-08-20: 옛 0.5 고정 보너스 스위치를 대체)
 - 브릿지 키워드 겹침 보너스
-- 4. Archives 경로 감점 / 0. Slip-Box/개념 가산
+- 4. Archives 경로 감점
 
 최종 점수 = similarity + title_bonus + bridge_bonus + folder_bonus
 
 2026-08-20 재조정 — 정답세트 20줄 1위 5→10, 홀드아웃 20줄 1위 3→8.
-상태 허브가 상태 문장 검색에서 상위5에 드는 비율 2/6 → 6/6 (전부 1위).
 백업 = search.py.bak_20260820
 """
 
@@ -48,11 +47,6 @@ MIN_FETCH_COUNT = 500
 FOLDER_BONUS_SLIPBOX = 0.0
 FOLDER_BONUS_PROJECT = 0.0
 ARCHIVE_PENALTY = 0.5
-CONCEPT_BONUS = 0.05        # 0. Slip-Box/개념/ 가산점 (2026-08-18 신설, 8/20 유지)
-# 0.12~0.15 로 올리면 정답세트 성적은 오르지만(10→15) 상태 허브가 개념 밑으로 밀리고
-# (허브 1위 6/6 → 5/6·평균 2.4위) 개념이 답이 아닌 검색 15개 중 6개에서 개념이 1위를
-# 뺏는다. 눈금 40줄이 전부 개념 정답이라 이 다이얼은 구조적으로 "더 올려라"만 말한다.
-CONCEPT_DIR_MARK = "0. Slip-Box/개념/"
 
 # ─── 모델 & DB 싱글턴 ───
 _model = None
@@ -91,7 +85,7 @@ def detect_query_bridge_keywords(query: str) -> set:
 
 
 _LEX_CLEAN = re.compile(r"[^0-9a-z가-힣]")
-# 개념 파일명의 「— 개념」 꼬리. 저울을 재기 전에 뗀다 (2026-08-20 2차).
+# 개념 파일명의 '— 개념' 꼬리. 저울을 재기 전에 뗀다 (2026-08-20 2차).
 # 안 떼면 질의에 "개념" 두 글자만 있어도 개념 파일 39개가 전부 저울을 받고,
 # 이름이 짧은 파일일수록 꼬리가 분모를 키워 불리해진다. 떼니까 정답세트 1위 10 → 13.
 _LEX_TAIL = re.compile(r"\s*—\s*개념$")
@@ -121,7 +115,7 @@ def lexical_title_score(filename: str, query: str) -> float:
     """파일명이 질의로 얼마나 설명되나. 0.0 ~ 1.0
 
     파일명 알맹이 글자수 대비, 질의와 통으로 겹치는 가장 긴 토막의 비율.
-    형태소 분석기 없이 교착어(「도망치」↔「도망쳐서」)를 잡는 가장 싼 방법이다.
+    형태소 분석기 없이 교착어('도망치'↔'도망쳐서')를 잡는 가장 싼 방법이다.
     캐시는 질의 하나 동안만 산다 (질의가 바뀌면 통째로 비운다).
     """
     global _lex_cache, _lex_cache_query, _lex_query_norm
@@ -168,9 +162,6 @@ def calculate_score(row: dict, query: str,
     path_nfc = ud.normalize("NFC", row.get("path", ""))
     if "4. Archives" in path_nfc:
         folder_bonus -= ARCHIVE_PENALTY
-    # 「_」로 시작하는 색인 파일(_개념 지도)은 어떤 질의의 답도 아니므로 제외한다
-    if CONCEPT_DIR_MARK in path_nfc and not row["filename"].startswith("_"):
-        folder_bonus += CONCEPT_BONUS
 
     final_score = similarity + title_bonus + bridge_bonus + folder_bonus
 
